@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock-Paper-Scissors</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="card">
+        <h1>Rock Paper Scissors</h1>
+
+        <div class="row">
+            <button onclick="play('rock')">Rock ✊</button>
+            <button onclick="play('paper')">Paper ✋</button>
+            <button onclick="play('scissors')">Scissors ✌️</button>
+        </div>
+
+        <div id="status">Make your move!</div>
+        <p class="small">You: <span id="you">0</span> &nbsp; | &nbsp; CPU: <span id="cpu">0</span></p>
+        <div style="text-align:center;margin-top:10px">
+            <button onclick="resetScore()">Reset</button>
+        </div>
+    </div>
+    <script>
+        let you = 0;
+        let cpu = 0;
+
+        function cpuMove(){
+        // 0 -> rock, 1 -> paper, 2 -> scissors
+            const n = Math.floor(Math.random()*3);
+            if(n === 0) return 'rock';
+            if(n === 1) return 'paper';
+            return 'scissors';
+        }
+
+        function play(player){
+            let comp = cpuMove();
+
+            let message = '';
+            if(player === comp){
+                message = "It's a tie! CPU chose " + comp;
+            } else if(
+                (player === 'rock' && comp === 'scissors') ||
+                (player === 'paper' && comp === 'rock') ||
+                (player === 'scissors' && comp === 'paper')
+            ){
+                you = you + 1;
+                message = "You win! CPU chose " + comp;
+            } else {
+                cpu = cpu + 1;
+                message = "You lose. CPU chose " + comp;
+            }
+
+            document.getElementById('status').innerHTML = player + " vs " + comp + " — " + message;
+            document.getElementById('you').innerHTML = you;
+            document.getElementById('cpu').innerHTML = cpu;
+        }
+
+        function resetScore(){
+            you = 0; cpu = 0;
+            document.getElementById('you').innerHTML = you;
+            document.getElementById('cpu').innerHTML = cpu;
+            document.getElementById('status').innerHTML = 'Scores reset. Play again!';
+        }
+  </script>
+</body>
+</html>

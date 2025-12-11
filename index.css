@@ -1,0 +1,68 @@
+body {
+  font-family: Cambria, "Times New Roman", serif;
+  padding: 30px;
+  background: #ffeef6;
+  align-items: center;
+  background-image: url("https://img.freepik.com/free-photo/vivid-blurred-colorful-wallpaper-background_58702-2478.jpg?semt=ais_hybrid&w=740&q=80");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: #ffd9e8;
+  padding: 20px;
+  border-radius: 10px;
+  border: 6px solid #fff;
+  justify-content: center;
+  box-shadow: 0 0 0 purple;
+  transition: 0.3s;
+}
+.card:hover{
+  animation: glow 1
+  00s infinite ;
+}
+@keyframes glow {
+  from {
+      box-shadow: 0 0 50px purple;
+  }
+  to {
+      box-shadow: 0 0 50px purple;
+  }
+}
+
+h1 {
+  text-align: center;
+  color: #c0486d;
+  margin: 0 0 18px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0;
+}
+button {
+  padding: 10px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #c8c8c8;
+  background: #fff;
+  transition: background-color 0.3s, transform 0.3s;
+}
+button:hover{
+  transform: scale(1.05);
+}
+#status {
+  background: white;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 14px;
+  font-weight: 700;
+}
+.small {
+  font-weight: 400;
+  font-size: 14px;
+  color: #444;
+}
